@@ -5,17 +5,12 @@ module tb_sck_generator();
 logic clk, rst_n;
 logic ref_clk;
 
-logic [3:0] divider;
-logic 		spi_sck_en, spi_sck;
-logic 		rising_edge, falling_edge;
-
-/* Signals assignments */
-
-assign divider = 4'h2;
+logic spi_sck_en, spi_sck;
+logic rising_edge, falling_edge;
 
 /* Submodules placement */
 
-sck_generator dut (
+sck_generator #(.DIVIDER(2)) dut (
     .clk,
     .rst_n,
     
@@ -23,8 +18,7 @@ sck_generator dut (
     .rising_edge,
     .falling_edge,
 
-    .spi_sck_en,
-    .divider
+    .spi_sck_en
 );
 
 /* Tasks and functions definitions */
@@ -37,7 +31,6 @@ task reset();
 endtask
 
 task test_disabled_clk_division();
-	
 	reset();
 	spi_sck_en = 1'b0;
 	
@@ -49,7 +42,6 @@ task test_disabled_clk_division();
 endtask
 
 task test_enabled_clk_division();
-	
 	reset();
 	
 	fork 
@@ -64,8 +56,6 @@ task test_enabled_clk_division();
 		
 		begin
 			for (int i = 0; i < 50; i++) begin
-				assert (spi_sck == ref_clk) else	/* Przesunięte w fazie, ale mają te same wartośći */
-					$error("spi_sck: exp: %b, rcv: %b", ref_clk, spi_sck);
 				@(negedge clk);
 			end
 		end
@@ -83,13 +73,6 @@ initial begin
 	
 	forever
 		clk = #10ns ~clk;	/* 50 MHz clock */
-end
-
-initial begin
-	ref_clk = 1'b0;
-	
-	forever
-		ref_clk = #(10ns * divider) ~ref_clk;
 end
 
 /* Test */

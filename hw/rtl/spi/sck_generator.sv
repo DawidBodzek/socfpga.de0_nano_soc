@@ -1,4 +1,6 @@
-module sck_generator (
+module sck_generator #(
+	DIVIDER = 2	
+)(
 	input logic 	   clk,
 	input logic 	   rst_n,
 	
@@ -6,9 +8,7 @@ module sck_generator (
 	output logic 	   falling_edge,
 
 	output logic 	   spi_sck,
-	input  logic 	   spi_sck_en,
-	
-	input  logic [3:0] divider
+	input  logic 	   spi_sck_en
 );
 
 /* User defined types and constants */
@@ -23,8 +23,9 @@ typedef enum logic {
 state_t state, state_nxt;
 
 logic [3:0] counter, counter_nxt;
-logic [3:0] half_divider;
 logic 		sck_nxt, sck_buf;
+
+localparam HALF_DIVIDER = (DIVIDER >> 1) - 1;
 
 /* Signals assignments */
 
@@ -37,11 +38,9 @@ always_ff @(posedge clk or negedge rst_n) begin
 	if (!rst_n) begin
 		state <= IDLE;
 		counter <= 4'h0;
-		half_divider <= 4'h0;
 	end else begin
 		state <= state_nxt;
 		counter <= counter_nxt;
-		half_divider <= (divider >> 1) - 1;
 	end
 end
 
@@ -57,7 +56,7 @@ always_comb begin
 		end
 		
 		ACTIVE: begin
-			if (counter == half_divider) begin
+			if (counter == HALF_DIVIDER) begin
 				counter_nxt = 4'h0;
 				
 				if (!spi_sck_en) begin
@@ -91,8 +90,8 @@ always_comb begin
 		end
 			
 		ACTIVE: begin
-			if (counter == half_divider) begin
-				sck_nxt = (divider == 4'h2 && !spi_sck_en) ? spi_sck : ~spi_sck;
+			if (counter == HALF_DIVIDER) begin
+				sck_nxt = ~spi_sck;
 			end
 		end
 	endcase

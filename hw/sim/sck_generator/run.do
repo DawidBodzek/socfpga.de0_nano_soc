@@ -7,7 +7,10 @@ vsim -voptargs="+acc" tb_sck_generator
 add wave \
 	sim:/tb_sck_generator/clk \
 	sim:/tb_sck_generator/rst_n \
-	sim:/tb_sck_generator/spi_sck_en
+
+add wave \
+	-divider "enable generator" \
+		sim:/tb_sck_generator/spi_sck_en
 	
 add wave \
 	-divider "generated clock" \
@@ -21,6 +24,6 @@ add wave \
 add wave \
 	-divider "internal signals" \
 		sim:/tb_sck_generator/dut/counter \
-		sim:/tb_sck_generator/dut/state
+		sim:/tb_sck_generator/dut/state 
 
 run -all	

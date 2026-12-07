@@ -38,7 +38,7 @@ spi_master u_spi_master (
     .spi_done
 );
 
-sck_generator u_sck_generator (
+sck_generator #(.DIVIDER(2)) u_sck_generator (
     .clk,
     .rst_n,
     
@@ -46,8 +46,7 @@ sck_generator u_sck_generator (
     .rising_edge,
     .falling_edge,
 
-    .spi_sck_en,
-    .divider(4'h2)
+    .spi_sck_en
 );
 
 endmodule
