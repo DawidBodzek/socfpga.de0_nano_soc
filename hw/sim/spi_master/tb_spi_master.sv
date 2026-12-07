@@ -3,9 +3,7 @@ module tb_spi_master();
 /* Local variables and signals */
 
 logic clk, rst_n;
-int ok;
 
-logic [3:0] divider;
 logic 		spi_sck_en, spi_sck;
 logic 		rising_edge, falling_edge;
 
@@ -17,7 +15,7 @@ logic 		 spi_miso, spi_done;
 
 /* Submodules placement */
 
-sck_generator u_sck_generator (
+sck_generator #(.DIVIDER(4)) u_sck_generator (
     .clk,
     .rst_n,
     
@@ -25,8 +23,7 @@ sck_generator u_sck_generator (
     .rising_edge,
     .falling_edge,
 
-    .spi_sck_en,
-    .divider
+    .spi_sck_en
 );
 
 spi_master dut (
@@ -59,8 +56,7 @@ endtask
 task test_spi_transmitter();
 	logic [5:0] w_data;
 
-	divider = 4'h2;
-	ok = randomize(spi_tx_data);
+	spi_tx_data = $urandom();
 	
 	reset();
 	
@@ -93,8 +89,7 @@ endtask
 task test_spi_receiver();
 	logic [11:0] r_data;
 	
-	divider = 4'h2;
-	ok = randomize(r_data);
+	r_data = $urandom();
 
 	reset();
 	
@@ -144,11 +139,9 @@ task test_spi_master();
 	logic [11:0] r_data;
 	process::self().srandom(60);
 	
-	ok = randomize(r_data);
-	ok = randomize(w_data);
-	
-	divider = 4'h2;
-	
+	r_data = $urandom();
+	w_data = $urandom();
+
 	reset();
 	
 	fork
@@ -218,7 +211,6 @@ end
 initial begin
 	rst_n = 1'b1;
 	spi_en = 1'b0;
-	divider = 4'h0;
 	spi_tx_data = 6'b0;
 	spi_miso = 1'b0;
 	

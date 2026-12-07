@@ -91,7 +91,9 @@ always_comb begin
 			
 		ACTIVE: begin
 			if (counter == HALF_DIVIDER) begin
-				sck_nxt = ~spi_sck;
+				if (spi_sck_en || spi_sck) begin
+					sck_nxt = ~spi_sck;
+				end
 			end
 		end
 	endcase

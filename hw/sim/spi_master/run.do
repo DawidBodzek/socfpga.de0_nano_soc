@@ -8,6 +8,10 @@ vsim -voptargs="+acc" tb_spi_master
 add wave \
 	sim:/tb_spi_master/clk \
 	sim:/tb_spi_master/rst_n 
+
+add wave \
+	-divider "enable sck" \
+		sim:/tb_spi_master/spi_sck_en
 	
 add wave \
 	-divider "sck" \

@@ -48,7 +48,7 @@ task test_enabled_clk_division();
 		begin
 			spi_sck_en = 1'b1;
 			
-			repeat (49)
+			repeat (47)
 				@(negedge clk);
 			
 			spi_sck_en = 1'b0;
