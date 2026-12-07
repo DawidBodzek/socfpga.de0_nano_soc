@@ -4,19 +4,19 @@ module csr_wrapper
     input logic         clk,
     input logic         rst_n,
 
-    output logic [31:0] avalon_readdata,
-    output logic        avalon_readdatavalid,
-    input  logic        avalon_read,
+    output logic [31:0] avalon_mm_readdata,
+    output logic        avalon_mm_readdatavalid,
+    input  logic        avalon_mm_read,
 
-    input  logic [31:0] avalon_writedata,
-    input  logic        avalon_write,
+    input  logic [31:0] avalon_mm_writedata,
+    input  logic        avalon_mm_write,
 
-    output logic [1:0]  avalon_response,
-    output logic        avalon_writeresponsevalid,
+    output logic [1:0]  avalon_mm_response,
+    output logic        avalon_mm_writeresponsevalid,
 
-    output logic        avalon_waitrequest,
-    input  logic [3:0]  avalon_byteenable,
-    input  logic [1:0]  avalon_address,
+    output logic        avalon_mm_waitrequest,
+    input  logic [3:0]  avalon_mm_byteenable,
+    input  logic [1:0]  avalon_mm_address,
         
     output csr__out_t   csr_out,
     input  csr__in_t    csr_in
@@ -24,9 +24,9 @@ module csr_wrapper
 
 /* Local variables and signals */
 
-logic [31:0] avalon_readdata_nxt;
-logic        avalon_writeresponsevalid_nxt;
-logic        avalon_readdatavalid_nxt;
+logic [31:0] avalon_mm_readdata_nxt;
+logic        avalon_mm_writeresponsevalid_nxt;
+logic        avalon_mm_readdatavalid_nxt;
 
 /* Submodules placement */
 
@@ -34,19 +34,19 @@ csr u_csr (
 	.clk,
 	.arst_n(rst_n),
 
-	.avalon_readdata(avalon_readdata_nxt),
-    .avalon_readdatavalid(avalon_readdatavalid_nxt),
-	.avalon_read,
+	.avalon_readdata(avalon_mm_readdata_nxt),
+    .avalon_readdatavalid(avalon_mm_readdatavalid_nxt),
+	.avalon_read(avalon_mm_read),
 
-    .avalon_writedata,
-	.avalon_write,
+    .avalon_writedata(avalon_mm_writedata),
+	.avalon_write(avalon_mm_write),
 
-    .avalon_response,
-	.avalon_writeresponsevalid(avalon_writeresponsevalid_nxt),
+    .avalon_response(avalon_mm_response),
+	.avalon_writeresponsevalid(avalon_mm_writeresponsevalid_nxt),
 
-	.avalon_waitrequest,
-	.avalon_byteenable,
-    .avalon_address,
+	.avalon_waitrequest(avalon_mm_waitrequest),
+	.avalon_byteenable(avalon_mm_byteenable),
+    .avalon_address(avalon_mm_address),
 
     .hwif_out(csr_out),
 	.hwif_in(csr_in)
@@ -56,13 +56,13 @@ csr u_csr (
 
 always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
-        avalon_readdata <= 32'b0;
-        avalon_readdatavalid <= 1'b0;
-        avalon_writeresponsevalid <= 1'b0;
+        avalon_mm_readdata <= 32'b0;
+        avalon_mm_readdatavalid <= 1'b0;
+        avalon_mm_writeresponsevalid <= 1'b0;
     end else begin
-        avalon_readdata <= avalon_readdata_nxt;
-        avalon_readdatavalid <= avalon_readdatavalid_nxt;
-        avalon_writeresponsevalid <= avalon_writeresponsevalid_nxt;
+        avalon_mm_readdata <= avalon_mm_readdata_nxt;
+        avalon_mm_readdatavalid <= avalon_mm_readdatavalid_nxt;
+        avalon_mm_writeresponsevalid <= avalon_mm_writeresponsevalid_nxt;
     end
 end
 
