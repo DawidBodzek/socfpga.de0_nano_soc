@@ -21,6 +21,9 @@ hw/fpga/*.tcl~
 hw/fpga/*.txt
 
 hw/**/*.bak
+hw/sim/**/work
+hw/sim/**/transcript
+hw/sim/**/vsim.wlf
 
 sw/build
 sw/buildtools

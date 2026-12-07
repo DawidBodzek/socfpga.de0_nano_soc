@@ -3,20 +3,17 @@ module tb_timer();
 /* Local variables and signals */
 
 logic clk, rst_n;
-int ok;
 
-logic [6:0] t_ticks;
-logic       t_done, t_load;
+logic t_en, t_done;
 
 /* Submodules placement */
 
-timer dut (
+timer #(60) dut (
     .clk,
     .rst_n,
 
     .t_done,
-    .t_load,
-    .t_ticks
+    .t_en
 );
 
 /* Tasks and functions definitions */
@@ -29,35 +26,34 @@ task reset();
 endtask
 
 task test_timer();
-    ok = randomize(t_ticks);
-
     reset();
 
     fork
         begin
-            t_load = 1'b1;
+            @(posedge clk);
+            t_en = 1'b1;
 
-            @(negedge clk);
-            t_load = 1'b0;
+            @(posedge clk);
+            t_en = 1'b0;
         end
 
         begin 
-            for (int i = 0; i < t_ticks; i++) begin
+            @(negedge clk);
+
+            for (int i = 0; i < 60; i++) begin
                 @(negedge clk);
-                assert (dut.counter == t_ticks - i) else
-                    $error("timer counter: exp: %0d, rcv: %0d", t_ticks - i, dut.counter);
+                assert (dut.counter == i) else
+                    $error("timer counter: exp: %0d, rcv: %0d", i, dut.counter);
             end
         end
     join
 
     @(negedge clk);
-        assert (t_done && dut.counter == 7'b0) else
-            $error("t_done: exp: %b, rcv: %b", 1'b1, t_done);
+        assert (t_done) else
+            $error("t_done: exp: %0d, rcv: %0d", 1'b1, t_done);
 
     repeat(10)
         @(negedge clk);
-
-    t_load = 1'b0;
 
 endtask
 
@@ -74,8 +70,7 @@ end
 
 initial begin
     rst_n = 1'b1;
-    t_load = 1'b0;
-    t_ticks = 7'b0;
+    t_en = 1'b0;
     
     test_timer();
     

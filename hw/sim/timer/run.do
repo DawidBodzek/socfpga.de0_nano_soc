@@ -9,9 +9,8 @@ add wave \
 	sim:/tb_timer/rst_n 
 	
 add wave \
-	-divider "load timer" \
-		sim:/tb_timer/t_load \
-        sim:/tb_timer/t_ticks
+	-divider "enable timer" \
+		sim:/tb_timer/t_en
 	
 add wave \
 	-divider "timer done" \
@@ -19,6 +18,7 @@ add wave \
 	
 add wave \
 	-divider "internal signals" \
-		sim:/tb_timer/dut/counter 
+		sim:/tb_timer/dut/counter \
+		sim:/tb_timer/dut/state
 
 run -all	
