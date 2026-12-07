@@ -1,4 +1,5 @@
 vlog -sv \
+	../../rtl/ltc2308_pkg.sv \
 	../../rtl/timer.sv \
 	tb_timer.sv
 	

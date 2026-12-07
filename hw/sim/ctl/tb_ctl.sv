@@ -1,21 +1,23 @@
+`timescale 1ns / 10 ps
 module tb_ctl 
     import csr_pkg::*; 
+    import ltc2308_pkg::*;
 ();
 
 /* Local variables and signals */
 
 logic clk, rst_n;
-int ok;
 
-logic [6:0] t_ticks;
-logic       t_done, t_load;
+logic [TIMER_CNT_LOG2-1:0] t_ticks;
+logic                      t_done, t_en;
 
 logic [11:0] spi_rx_data;
 logic [5:0]  spi_tx_data;
-logic        spi_en, spi_done, spi_sck, spi_mosi, spi_miso, spi_convst;
+logic        spi_en, spi_done, spi_sck, spi_mosi, spi_miso;
+logic        convst;
 
-logic en, hwclr;
-logic fpga_irq;
+logic en;
+logic irq, swacc;
 
 csr__in_t  csr_in;
 csr__out_t csr_out;
@@ -27,16 +29,16 @@ ctl dut (
     .rst_n,
 
     .en,
-    .spi_convst,
+    .convst,
     
-    .hwclr,
+    .swacc,
     .spi_rx_data,
 
     .t_done,
-    .t_load,
+    .t_en,
     .t_ticks,
 
-	.fpga_irq,
+	.irq,
 	 
     .spi_done,
     .spi_en,
@@ -50,7 +52,7 @@ timer u_timer (
     .rst_n,
 
     .t_done,
-    .t_load,
+    .t_en,
     .t_ticks
 );
 
@@ -83,8 +85,8 @@ task test_ctl();
 	logic [11:0] r_data;
 	process::self().srandom(60);
 
-	ok = randomize(r_data);
-    ok = randomize(spi_tx_data);
+	r_data = $urandom();
+    spi_tx_data = $urandom();
 
     reset();
 
@@ -97,7 +99,7 @@ task test_ctl();
         end
 
         begin
-            repeat (76)
+            repeat (120)
                 @(negedge clk);
                 spi_miso = r_data[11];	/* dana jest dostępna przed narastającym zboczem sck */
                 
@@ -131,7 +133,7 @@ initial begin
     clk = 1'b0;
     
     forever
-        clk = #10ns ~clk;	/* 50 MHz clock */
+        clk = #6.25ns ~clk;	/* 80 MHz clock */
 end
 
 /* Test */

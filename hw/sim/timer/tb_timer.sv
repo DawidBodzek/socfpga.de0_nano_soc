@@ -8,12 +8,13 @@ logic t_en, t_done;
 
 /* Submodules placement */
 
-timer #(60) dut (
+timer dut (
     .clk,
     .rst_n,
 
     .t_done,
-    .t_en
+    .t_en,
+    .t_ticks(60)
 );
 
 /* Tasks and functions definitions */
@@ -45,12 +46,11 @@ task test_timer();
                 assert (dut.counter == i) else
                     $error("timer counter: exp: %0d, rcv: %0d", i, dut.counter);
             end
+
+            assert (t_done) else
+                $error("t_done: exp: %0d, rcv: %0d", 1'b1, t_done);
         end
     join
-
-    @(negedge clk);
-        assert (t_done) else
-            $error("t_done: exp: %0d, rcv: %0d", 1'b1, t_done);
 
     repeat(10)
         @(negedge clk);

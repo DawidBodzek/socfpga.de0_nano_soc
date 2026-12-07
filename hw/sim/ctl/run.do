@@ -1,4 +1,5 @@
 vlog -sv \
+	../../rtl/ltc2308_pkg.sv \
    	../../rtl/csr/csr_pkg.sv \
 	../../rtl/spi/spi_master.sv \
 	../../rtl/spi/sck_generator.sv \
@@ -19,7 +20,7 @@ add wave \
 		
 add wave \
 	-divider "timer" \
-		sim:/tb_ctl/dut/t_load \
+		sim:/tb_ctl/dut/t_en \
 		sim:/tb_ctl/dut/t_done
 
 add wave \
@@ -37,11 +38,12 @@ add wave \
 add wave \
 	-divider "receiver" \
 		sim:/tb_ctl/spi_miso \
-		sim:/tb_ctl/adc_data \
+		sim:/tb_ctl/spi_rx_data \
 		sim:/tb_ctl/spi_done
 	
 add wave \
 	-divider "internal signals" \
-		sim:/tb_ctl/dut/state
+		sim:/tb_ctl/dut/state \
+		sim:/tb_ctl/dut/ctl_done
 
 run -all	
