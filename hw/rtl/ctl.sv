@@ -45,9 +45,9 @@ logic [TIMER_CNT_LOG2-1:0] t_ticks_nxt;
 
 /* Signals assignments */
 
-assign csr_in.status.data_valid.hwset = (state == WAIT) & (t_done); /* End of cycle */
-assign csr_in.status.data_valid.hwclr = swacc;
-assign irq = csr_out.status.data_valid.value;
+assign csr_in.status.cycle_done.hwset = (state == WAIT) & (t_done); /* End of conversion cycle */
+assign csr_in.status.cycle_done.hwclr = swacc;
+assign irq = csr_out.status.cycle_done.value;
 
 /* Module internal logic */
 

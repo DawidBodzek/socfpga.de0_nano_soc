@@ -17,11 +17,11 @@ addrmap csr {
 		name = "Status Register";
 
 		field {
-			desc = "(1) data valid";
+			desc = "(1) conversion cycle ended";
 			sw = r;
 			hwset;
 			hwclr;
-		} data_valid = 0;
+		} cycle_done = 0;
 	} status @0x04;
 
     reg {

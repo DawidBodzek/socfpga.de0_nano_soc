@@ -10,10 +10,10 @@ package csr_pkg;
     typedef struct {
         logic hwclr;
         logic hwset;
-    } csr__status__data_valid__in_t;
+    } csr__status__cycle_done__in_t;
 
     typedef struct {
-        csr__status__data_valid__in_t data_valid;
+        csr__status__cycle_done__in_t cycle_done;
     } csr__status__in_t;
 
     typedef struct {
@@ -39,10 +39,10 @@ package csr_pkg;
 
     typedef struct {
         logic value;
-    } csr__status__data_valid__out_t;
+    } csr__status__cycle_done__out_t;
 
     typedef struct {
-        csr__status__data_valid__out_t data_valid;
+        csr__status__cycle_done__out_t cycle_done;
     } csr__status__out_t;
 
     typedef struct {

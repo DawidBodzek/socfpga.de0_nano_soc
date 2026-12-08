@@ -121,7 +121,7 @@ module csr (
             struct {
                 logic next;
                 logic load_next;
-            } data_valid;
+            } cycle_done;
         } status;
         struct {
             struct {
@@ -157,7 +157,7 @@ module csr (
         struct {
             struct {
                 logic value;
-            } data_valid;
+            } cycle_done;
         } status;
         struct {
             struct {
@@ -205,32 +205,32 @@ module csr (
         end
     end
     assign hwif_out.ctrl.start_conv.value = field_storage.ctrl.start_conv.value;
-    // Field: csr.status.data_valid
+    // Field: csr.status.cycle_done
     always_comb begin
         automatic logic [0:0] next_c;
         automatic logic load_next_c;
-        next_c = field_storage.status.data_valid.value;
+        next_c = field_storage.status.cycle_done.value;
         load_next_c = '0;
-        if(hwif_in.status.data_valid.hwset) begin // HW Set
+        if(hwif_in.status.cycle_done.hwset) begin // HW Set
             next_c = '1;
             load_next_c = '1;
-        end else if(hwif_in.status.data_valid.hwclr) begin // HW Clear
+        end else if(hwif_in.status.cycle_done.hwclr) begin // HW Clear
             next_c = '0;
             load_next_c = '1;
         end
-        field_combo.status.data_valid.next = next_c;
-        field_combo.status.data_valid.load_next = load_next_c;
+        field_combo.status.cycle_done.next = next_c;
+        field_combo.status.cycle_done.load_next = load_next_c;
     end
     always_ff @(posedge clk or negedge arst_n) begin
         if(~arst_n) begin
-            field_storage.status.data_valid.value <= 1'h0;
+            field_storage.status.cycle_done.value <= 1'h0;
         end else begin
-            if(field_combo.status.data_valid.load_next) begin
-                field_storage.status.data_valid.value <= field_combo.status.data_valid.next;
+            if(field_combo.status.cycle_done.load_next) begin
+                field_storage.status.cycle_done.value <= field_combo.status.cycle_done.next;
             end
         end
     end
-    assign hwif_out.status.data_valid.value = field_storage.status.data_valid.value;
+    assign hwif_out.status.cycle_done.value = field_storage.status.cycle_done.value;
     // Field: csr.cfg.sleep
     always_comb begin
         automatic logic [0:0] next_c;
@@ -365,7 +365,7 @@ module csr (
 
     // Assign readback values to a flattened array
     logic [31:0] readback_array[2];
-    assign readback_array[0][0:0] = (decoded_reg_strb.status && !decoded_req_is_wr) ? field_storage.status.data_valid.value : '0;
+    assign readback_array[0][0:0] = (decoded_reg_strb.status && !decoded_req_is_wr) ? field_storage.status.cycle_done.value : '0;
     assign readback_array[0][31:1] = '0;
     assign readback_array[1][11:0] = (decoded_reg_strb.data && !decoded_req_is_wr) ? hwif_in.data.result.next : '0;
     assign readback_array[1][31:12] = '0;
