@@ -20,6 +20,12 @@ hw/fpga/*.sopcinfo
 hw/fpga/*.tcl~
 hw/fpga/*.txt
 
+hw/fpga/ip/pll_sim
+hw/fpga/ip/*.cmp
+hw/fpga/ip/*.sip
+hw/fpga/ip/*.spd
+hw/fpga/ip/pll_sim.f
+
 hw/**/*.bak
 hw/sim/**/work
 hw/sim/**/transcript

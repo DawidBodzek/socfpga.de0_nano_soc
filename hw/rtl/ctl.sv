@@ -1,12 +1,11 @@
 module ctl 
     import csr_pkg::*;
-    import ltc2308_pkg::*;
 (
     input logic         clk,
     input logic         rst_n,
 
     output logic                      t_en,
-    output logic [TIMER_CNT_LOG2-1:0] t_ticks,
+    output logic [ltc2308_pkg::TIMER_CNT_LOG2-1:0] t_ticks,
     input  logic                      t_done,
 
     output logic        spi_en,
@@ -22,6 +21,8 @@ module ctl
     output csr__in_t    csr_in,
 	input  csr__out_t   csr_out
 );
+
+import ltc2308_pkg::*;
 
 /* User defined types and constants */
 

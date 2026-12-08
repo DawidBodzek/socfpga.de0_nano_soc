@@ -49,6 +49,20 @@ module top_de0_nano_soc (
 	input logic  		ADC_SDO
 );
 
+/* Local variables and signals */
+
+logic irq_fpga_interrupt;
+logic pll_clk;
+
+/* PLL */
+
+pll u_pll (
+	.refclk(CLOCK_50),
+	.rst(1'b0),
+	.outclk_0(pll_clk),
+	.locked()
+);
+
 /* Signal Tap */
 
 (* noprune *) logic DEBUG_spi_sck;
@@ -56,21 +70,17 @@ module top_de0_nano_soc (
 (* noprune *) logic DEBUG_spi_convst;
 (* noprune *) logic DEBUG_spi_miso;
 
-always_ff @(posedge CLOCK_50) begin
+always_ff @(posedge pll_clk) begin
 	DEBUG_spi_convst <= ADC_CONVST;
 	DEBUG_spi_sck <= ADC_SCLK;
 	DEBUG_spi_mosi <= ADC_SDI;
 	DEBUG_spi_miso <= ADC_SDO;
 end
 
-/* Local variables and signals */
-
-logic irq_adc_irq;
-
 /* Submodules placement */
 
 de0_nano_soc u0 (
-    .clk_clk(CLOCK_50),
+    .clk_clk(pll_clk),
     .reset_reset_n(1'b1),
 
     .hps_h2f_reset_reset_n(),
@@ -130,13 +140,13 @@ de0_nano_soc u0 (
     .hps_io_hps_io_usb1_inst_DIR(HPS_USB_DIR),
     .hps_io_hps_io_usb1_inst_NXT(HPS_USB_NXT),
     
-	.spi_adc_sclk(ADC_SCLK),
-	.spi_adc_sdi(ADC_SDI),
-	.spi_adc_convst(ADC_CONVST),
-	.spi_adc_sdo(ADC_SDO),
+	.adc_sck(ADC_SCLK),
+	.adc_sdi(ADC_SDI),
+	.adc_convst(ADC_CONVST),
+	.adc_sdo(ADC_SDO),
 	 
-	.hps_f2h_irq0_irq({31'b0, irq_adc_irq}),
-	.irq_adc_irq
+	.hps_f2h_irq0_irq({31'b0, irq_fpga_interrupt}),
+	.irq_fpga_interrupt
 );
 
 endmodule

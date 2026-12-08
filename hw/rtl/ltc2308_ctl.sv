@@ -1,6 +1,5 @@
 module ltc2308_ctl 
     import csr_pkg::*; 
-    import ltc2308_pkg::TIMER_CNT_LOG2;
 (
     input logic         clk,
     input logic         rst_n,
@@ -26,6 +25,8 @@ module ltc2308_ctl
     input  logic [3:0]  avalon_mm_byteenable,
     input  logic [1:0]  avalon_mm_address
 );
+
+import ltc2308_pkg::TIMER_CNT_LOG2;
 
 /* Local variables and signals */
 
